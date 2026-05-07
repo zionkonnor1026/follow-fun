@@ -1,0 +1,73 @@
+# ==============================================
+# 后端 Maven + 你原始配置（100% 保留 + 优化）
+# ==============================================
+.codex-run/
+target/
+.m2/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Logs ###
+*.log
+logs/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+# ==============================================
+# 编辑器 / IDE 配置（统一管理，无重复）
+# ==============================================
+.idea/
+.trae/
+*.iws
+*.iml
+*.ipr
+
+# ==============================================
+# 前端 Flutter + 你原始前端配置（100% 保留 + 补全）
+# ==============================================
+# Flutter 必需忽略
+.dart_tool/
+build/
+.packages
+pubspec.lock
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# 你原始前端配置（100% 保留）
+node_modules/
+.expo/
+dist/
+web-build/
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.pem
+.env*.local
+*.tsbuildinfo
+
+# 额外安全忽略（Flutter 平台构建产物）
+ios/Pods/
+android/app/build/

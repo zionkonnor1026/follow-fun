@@ -1,0 +1,102 @@
+server:
+  port: ${SERVER_PORT:8086}
+  servlet:
+    context-path: /api
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 10
+    connection-timeout: 20s
+    max-connections: 8192
+    accept-count: 100
+
+spring:
+  application:
+    name: followfun-backend
+  datasource:
+    url: ${FF_DB_URL:jdbc:postgresql://127.0.0.1:5432/followfun_core}
+    username: ${FF_DB_USERNAME:followfun}
+    password: ${FF_DB_PASSWORD:followfun}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: FollowFunCorePool
+      maximum-pool-size: ${FF_DB_POOL_MAX:20}
+      minimum-idle: ${FF_DB_POOL_MIN:5}
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  data:
+    mongodb:
+      uri: ${FF_MONGO_URI:mongodb://127.0.0.1:27017/followfun_chat}
+    redis:
+      host: ${FF_REDIS_HOST:127.0.0.1}
+      port: ${FF_REDIS_PORT:6379}
+      password: ${FF_REDIS_PASSWORD:}
+      timeout: 2s
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+app:
+  security:
+    jwt-secret: ${FF_JWT_SECRET:followfun_local_secret_key_change_me_please_32bytes}
+    jwt-expiration: ${FF_JWT_EXPIRATION:86400000}
+    dev-sms-code: ${FF_DEV_SMS_CODE:123456}
+  points:
+    initial-points: ${FF_INITIAL_POINTS:100}
+    daily-sign-in-points: ${FF_DAILY_SIGN_IN_POINTS:20}
+  checkin:
+    default-radius-meters: ${FF_CHECKIN_DEFAULT_RADIUS:200}
+    accuracy-threshold-meters: ${FF_CHECKIN_ACCURACY_THRESHOLD:100}
+    before-minutes: ${FF_CHECKIN_BEFORE_MINUTES:30}
+    after-minutes: ${FF_CHECKIN_AFTER_MINUTES:30}
+    punctual-after-minutes: ${FF_CHECKIN_PUNCTUAL_AFTER_MINUTES:10}
+    skip-time-window-check: ${FF_CHECKIN_SKIP_TIME_WINDOW_CHECK:true}
+    skip-accuracy-check: ${FF_CHECKIN_SKIP_ACCURACY_CHECK:true}
+  storage:
+    endpoint: ${FF_MINIO_ENDPOINT:http://127.0.0.1:9000}
+    access-key: ${FF_MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${FF_MINIO_SECRET_KEY:minioadmin}
+    public-bucket: ${FF_MINIO_PUBLIC_BUCKET:followfun-public}
+    private-bucket: ${FF_MINIO_PRIVATE_BUCKET:followfun-private}
+    presigned-url-expire-minutes: ${FF_MINIO_PRESIGNED_EXPIRE_MINUTES:30}
+  places:
+    nearby-radius-meters: ${FF_PLACE_NEARBY_RADIUS_METERS:1200}
+    cache-ttl-days: ${FF_PLACE_CACHE_TTL_DAYS:14}
+    amap:
+      key: ${FF_AMAP_KEY:}
+      monthly-quota: ${FF_AMAP_MONTHLY_QUOTA:5000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+alipay:
+  app-id: ${ALIPAY_APP_ID:}
+  private-key: ${ALIPAY_PRIVATE_KEY:}
+  alipay-public-key: ${ALIPAY_PUBLIC_KEY:}
+  gateway-url: ${ALIPAY_GATEWAY_URL:https://openapi.alipay.com/gateway.do}
+  notify-url: ${ALIPAY_NOTIFY_URL:}
+  return-url: ${ALIPAY_RETURN_URL:}
+  sign-type: ${ALIPAY_SIGN_TYPE:RSA2}
+
+logging:
+  level:
+    com.followfun: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
